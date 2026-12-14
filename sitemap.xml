@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://brianrepko.github.io/rinpharma-2025-atdd/podcast.html</loc>
+    <lastmod>2026-12-14T23:04:50.764Z</lastmod>
+  </url>
+  <url>
     <loc>https://brianrepko.github.io/rinpharma-2025-atdd/presentation.html</loc>
-    <lastmod>2026-12-14T22:11:02.770Z</lastmod>
+    <lastmod>2026-12-14T23:04:50.764Z</lastmod>
   </url>
   <url>
     <loc>https://brianrepko.github.io/rinpharma-2025-atdd/cucumber.html</loc>
-    <lastmod>2026-12-14T22:11:02.766Z</lastmod>
+    <lastmod>2026-12-14T23:04:50.761Z</lastmod>
   </url>
 </urlset>
