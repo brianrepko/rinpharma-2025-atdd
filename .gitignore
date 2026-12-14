@@ -4,3 +4,6 @@
 .quarto/
 _extensions/
 _output/
+
+/.quarto/
+**/*.quarto_ipynb
