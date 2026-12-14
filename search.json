@@ -1,0 +1,79 @@
+[
+  {
+    "objectID": "cucumber.html",
+    "href": "cucumber.html",
+    "title": "cucumber",
+    "section": "",
+    "text": "Overview\nThis is a test of execution of cucumber in a quarto document\n\n\nSetup\n\nlibrary(cucumber)\n\n\n\nThe feature file\n# tests/acceptance/sum.feature\nFeature: Sum\n  Scenario: Sum should work for 2 numbers\n    Given I have 1\n    And I have 2\n    When I add them\n    Then I get 3\n\n  Scenario: Sum should work for 3 numbers\n    Given I have 1\n    And I have 2\n    But I have 3\n    When I add them\n    Then I get 6\n\n\n\nThe steps\n\ngiven(\"I have {int}\", function(int, context) {\n  context$numbers &lt;- c(context$numbers, int)\n})\n\nwhen(\"I add them\", function(context) {\n  context$result &lt;- sum(context$numbers)\n})\n\nthen(\"I get {int}\", function(int, context) {\n  expect_equal(context$result, int)\n})\n\n\n\nThe execution\n\ncucumber::test()\n\n\nFeature: Sum\n  Scenario: Sum should work for 2 numbers\n    ✔ Given I have 1\n    ✔ Given I have 2\n    ✔ When I add them\n    ✔ Then I get 3\n  Scenario: Sum should work for 3 numbers\n    ✔ Given I have 1\n    ✔ Given I have 2\n    ✔ Given I have 3\n    ✔ When I add them\n    ✔ Then I get 6\n\n\n────────────────────────────────────────────────────────────────────────────────\nSummary\n  Total: 9 | Passed: 9 | Failed: 0\n────────────────────────────────────────────────────────────────────────────────"
+  },
+  {
+    "objectID": "presentation.html#why-this-talk",
+    "href": "presentation.html#why-this-talk",
+    "title": "R library validation using ATDD",
+    "section": "Why this talk?",
+    "text": "Why this talk?\n\nR/Pharma 2023 in Chicago - R Validation Hub work\nHow to write / share tests of the pharmaverse packages\nLimited discussion on solutions - lots of JSON"
+  },
+  {
+    "objectID": "presentation.html#why-am-i-talking",
+    "href": "presentation.html#why-am-i-talking",
+    "title": "R library validation using ATDD",
+    "section": "Why am I talking?",
+    "text": "Why am I talking?\n\nBackground is software / data engineer / bioinformatician\nLast 15 years in biomedical research, clinical trials, and RWD\nLast 10 years primarily in R\nI was part of the JBehave team back in the day\nLots of presentations and actual training curriculum on this"
+  },
+  {
+    "objectID": "presentation.html#what-are-we-talking-about",
+    "href": "presentation.html#what-are-we-talking-about",
+    "title": "R library validation using ATDD",
+    "section": "What are we talking about?",
+    "text": "What are we talking about?\n\nSystem-level vs Component-level (Unit Testing)\n\nHere “system” can mean set of R packages / scripts\n\nFocus on non-code / plain text to enable collaboration\nLots of names for this practice (requirements or/and tests)\n\n“Customer Tests” (from XP)\nBehavior-Driven Development (BDD)\nAcceptance-Test-Driven Development (ATDD)\nStorytest-Driven Development (SDD)\nExample-Driven Development (EDD)\nSpecification By Example (SBE)"
+  },
+  {
+    "objectID": "presentation.html#what-does-this-look-like",
+    "href": "presentation.html#what-does-this-look-like",
+    "title": "R library validation using ATDD",
+    "section": "What does this look like?",
+    "text": "What does this look like?\n\nThere are lots of solutions / flavors\nFit / FitNesse (Ward Cunningham) - table-based\nConcordian - enhanced markdown-based\nRobot Framework - tab-delimited keyword based\nGiven-When-Then (Gherkin language)\n\nJBehave (Dan North, Liz Keogh)\nCucumber (Aslak Hellesøy) / SpecFlow (Gáspár Nagy)\n\nGauge (ThoughtWorks) - enhanced markdown-based\n\n\nThese are in date order\nMany of these work in multiple programming languages"
+  },
+  {
+    "objectID": "presentation.html#how-does-this-work",
+    "href": "presentation.html#how-does-this-work",
+    "title": "R library validation using ATDD",
+    "section": "How does this work?",
+    "text": "How does this work?\n\nFeatures are plain-text files\n\nEither Gherkin, Markdown, or other\n\nSteps are functions together with a text-pattern\n\nParameters as placeholders in pattern - like {glue} string\nMay be placed into categories - Given/When/Then\nSteps are either registered or discovered (via annotation)\n\nParse features into step calls via pattern matching\nStep function call returns are collected / handled / reported\n\n\nFor GWT - Given is setup, When is event, Then is test or expectation\nBeyond steps, can also have Before and After hooks\nGherkin also has ways to not repeat yourself (tables / outlines)"
+  },
+  {
+    "objectID": "presentation.html#how-does-this-work-1",
+    "href": "presentation.html#how-does-this-work-1",
+    "title": "R library validation using ATDD",
+    "section": "How does this work?",
+    "text": "How does this work?\n\n\n\n\n\n\nNote\n\n\nThis is from the {cucumber} R package example - next slide!\n\n\n\n\n\nFeatures\n# tests/acceptance/sum.feature\nFeature: Sum\n  Scenario: Sum should work for 2 numbers\n    Given I have 1\n    And I have 2\n    When I add them\n    Then I get 3\n\n  Scenario: Sum should work for 3 numbers\n    Given I have 1\n    And I have 2\n    But I have 3\n    When I add them\n    Then I get 6\n\n\nSteps\ngiven(\"I have {int}\", function(int, context) {\n  context$numbers &lt;- c(context$numbers, int)\n})\n\nwhen(\"I add them\", function(context) {\n  context$result &lt;- sum(context$numbers)\n})\n\nthen(\"I get {int}\", function(int, context) {\n  expect_equal(context$result, int)\n})"
+  },
+  {
+    "objectID": "presentation.html#what-about-for-r",
+    "href": "presentation.html#what-about-for-r",
+    "title": "R library validation using ATDD",
+    "section": "What about for R?",
+    "text": "What about for R?\n\n{cucumber} package from Jakub Sobolewski\n\nLast major release (version 2.0.0) was Apr 4, 2025\nCurrent version is 2.1.1\n\nGherkin-based .feature files\nSteps are registered via given, when, then functions\nExecution converted to testthat code (reported this way)\nFeatures and steps are typically under tests/acceptance"
+  },
+  {
+    "objectID": "presentation.html#opportunity",
+    "href": "presentation.html#opportunity",
+    "title": "R library validation using ATDD",
+    "section": "Opportunity",
+    "text": "Opportunity\n\nAbility to collect and run tests on all of pharmaverse\n\nPotential to simulate clinical trial events\n\nPotentially extend to R-multiverse (ROpenSci initiative)\nShiny app, web app, or API testing\n\nSee Jakob’s website for details on testing Shiny apps with {cucumber}\nStep functions could use web driver like {chromote}\n\nThere exists experience with this practice (though less in pharma)\nFor Gherkin - tooling already exists\n\nMarkdown code block styling (eg. ```gherkin)\nPlugins for various IDEs"
+  },
+  {
+    "objectID": "presentation.html#challenges",
+    "href": "presentation.html#challenges",
+    "title": "R library validation using ATDD",
+    "section": "Challenges",
+    "text": "Challenges\n\nHow best to integrate quarto?\n\nReporting format? Execution engine? Both?\n\nDo something like Gauge or leverage Cucumber?\nPotentially extend {cucumber}\n\nIf we wanted to go to function annotation…\n\n{plumber2} has added @then annotation\nWould need to add function annotation during onLoad\nCould store text-pattern in Rmd or other file\n\nQuarto as reporting output\n\nPotentially extend {knitr} or Quarto\nDealing with packages used by framework vs system under test ({callr}?)\nNeeds data storage / comparison ({diffdf}?)"
+  },
+  {
+    "objectID": "presentation.html#next-steps",
+    "href": "presentation.html#next-steps",
+    "title": "R library validation using ATDD",
+    "section": "Next Steps",
+    "text": "Next Steps\n\nDiscuss with R Validation Hub\nWork through various design decisions / options\nISC Proposal for Apr 2026\nGet in touch!\n\n brian.repko@learnthinkcode.com\n https://hachyderm.io/@brianrepko\n https://www.linkedin.com/in/brianrepko/"
+  }
+]
