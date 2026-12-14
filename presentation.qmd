@@ -3,9 +3,12 @@ title: "R library validation using ATDD"
 author: "Brian Repko"
 format: 
   revealjs:
+    site-url: https://brianrepko.github.io/rinpharma-2025-atdd/
     theme: default
     slide-number: c/t
     footer: "R/Pharma 2025"
+    link-external-icon: true
+    link-external-newwindow: true
 editor: source
 ---
 
@@ -44,7 +47,7 @@ editor: source
   - **Specification By Example (SBE)**
 ![](images/atdd-tdd.png){.absolute top=60 left=750 width="300" height="300"}
 
-## What does this look like?
+## What does this look like? {.smaller}
 
 - There are lots of solutions / flavors
 - [Fit](http://fit.c2.com) / [FitNesse](https://fitnesse.org) (Ward Cunningham) - table-based
@@ -52,8 +55,10 @@ editor: source
 - [Robot Framework](https://robotframework.org) - tab-delimited keyword based
 - Given-When-Then ([Gherkin language](https://cucumber.io/docs/gherkin/))
   - [JBehave](https://jbehave.org) (Dan North, Liz Keogh)
-  - [Cucumber](https://cucumber.io) (Aslak Hellesøy) / [SpecFlow](https://shiftsync.tricentis.com/p/shift-to-shiftsync) (Gáspár Nagy)
+  - [Cucumber](https://cucumber.io) (Aslak Hellesøy)
+  - [Reqnroll](https://reqnroll.net), aka SpecFlow (Gáspár Nagy)
 - [Gauge](https://gauge.org/index.html) (ThoughtWorks) - enhanced markdown-based
+- [Varar](https://varar.dev) (Aslak Hellesøy) - markdown-based
 
 ::: {.notes}
 These are in date order
@@ -117,14 +122,14 @@ then("I get {int}", function(int, context) {
 
 ## What about for R?
 
-- [`{cucumber}`](https://jakubsobolewski.com/cucumber/index.html) package from Jakub Sobolewski
+- [`{cucumber}`](https://jakubsob.github.io/cucumber/) package from Jakub Sobolewski
   - Last major release (version 2.0.0) was Apr 4, 2025
-  - Current version is 2.1.1
+  - Current version is 2.2.0
 - Gherkin-based `.feature` files
 - Steps are registered via `given`, `when`, `then` functions
 - Execution converted to `testthat` code (reported this way)
 - Features and steps are typically under `tests/acceptance`
-![](images/cucumberlogo.png){.absolute top=20 left=900 width="150"}
+![](images/cucumber-logo.png){.absolute top=20 left=900 width="130"}
 
 ## Opportunity {.smaller}
 
@@ -157,8 +162,10 @@ then("I get {int}", function(int, context) {
 ## Next Steps
 
 - Discuss with R Validation Hub
+  - Validation is more about risk / risk mgmt
+  - This is more compliance via testing
 - Work through various design decisions / options
-- ISC Proposal for Apr 2026
+- ISC proposal at some point (not sure if quarto-based)
 - Get in touch!
   - {{< iconify fa7-solid:envelope >}} <brian.repko@learnthinkcode.com>
   - {{< iconify fa7-brands:mastodon >}} <https://hachyderm.io/@brianrepko>
