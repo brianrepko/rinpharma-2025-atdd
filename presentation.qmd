@@ -7,7 +7,7 @@ format:
     theme: default
     slide-number: c/t
     footer: "R/Pharma 2025"
-    link-external-icon: true
+    link-external-icon: false
     link-external-newwindow: true
 editor: source
 ---
@@ -159,7 +159,7 @@ then("I get {int}", function(int, context) {
 - Dealing with packages used by framework vs system under test (`{callr}`?)
 - Needs data storage / comparison (`{diffdf}`?)
 
-## Next Steps
+## Next Steps {.smaller}
 
 - Discuss with R Validation Hub
   - Validation is more about risk / risk mgmt
