@@ -1,0 +1,46 @@
+---
+title: "podcast"
+format: html
+---
+
+# Links for the R/Pharma Podcast (Dec 17, 2026)
+
+## Original Presentation (with updates)
+
+* [Presentation](https://brianrepko.github.io/rinpharma-2025-atdd/presentation.html)
+* [Cucumber Quarto Output](https://brianrepko.github.io/rinpharma-2025-atdd/cucumber.html)
+* [Cucumber Quarto File](https://github.com/brianrepko/rinpharma-2025-atdd/blob/main/cucumber.qmd)
+* [Feature File](https://github.com/brianrepko/rinpharma-2025-atdd/blob/main/tests/acceptance/sum.feature)
+
+## Spec-Driven Development
+
+### Before GenAI
+
+* [Gojko's blog](https://gojko.net/books/specification-by-example/)
+* [English Wikipedia page](https://en.wikipedia.org/wiki/Specification-driven_development)
+
+### After GenAI
+
+* ["awesome" page](https://github.com/engineering4ai/awesome-spec-driven-development)
+* [German Wikipedia page](https://de.wikipedia.org/wiki/Spec-driven_Development)
+
+### Lessons to be re-learned
+
+* Features are plain-text to be understood and modified by MANY roles on a project - not just coders
+* Feature development leads to a shared language about the system - very simplified - sometimes customized (t-10d, n+0Z2:00, maxint+1)
+* GenAI SDD frameworks tend to produce bloated specs
+* Is clinical trial programming is both a system for capturing events/information but also a pipeline
+* Difficult to describe the state of the system for clinical trials - synthetic data generation?
+
+## SDD for Clinical Trial Programming
+
+* From CDISC AI Innovation Challenge - Novartis [PAIR](https://www.cdisc.org/sites/default/files/interchange/presentations/public/3C.5%20PAIR.pdf) (TFL Generation)
+* [Verisian](https://verisian.com)
+* Could we generate from USDM / ACs / CORE using SDD with executable specs?
+* Generate both SAS and R code (dual-agent programming?)
+
+## Background CDISC links
+
+* [Analysis Concepts](https://cdisc-org.github.io/analysis-concepts/)
+* [CORE](https://cdisc-org.github.io/cdisc-rules-engine/)
+* [USDM](https://www.cdisc.org/ddf)
