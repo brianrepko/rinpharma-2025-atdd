@@ -1,12 +1,5 @@
 [
   {
-    "objectID": "cucumber.html",
-    "href": "cucumber.html",
-    "title": "cucumber",
-    "section": "",
-    "text": "Overview\nThis is a test of execution of cucumber in a quarto document\n\n\nSetup\n\nlibrary(cucumber)\n\n\n\nThe feature file\n# tests/acceptance/sum.feature\nFeature: Sum\n  Scenario: Sum should work for 2 numbers\n    Given I have 1\n    And I have 2\n    When I add them\n    Then I get 3\n\n  Scenario: Sum should work for 3 numbers\n    Given I have 1\n    And I have 2\n    But I have 3\n    When I add them\n    Then I get 6\n\n\n\nThe steps\n\ngiven(\"I have {int}\", function(int, context) {\n  context$numbers &lt;- c(context$numbers, int)\n})\n\nwhen(\"I add them\", function(context) {\n  context$result &lt;- sum(context$numbers)\n})\n\nthen(\"I get {int}\", function(int, context) {\n  expect_equal(context$result, int)\n})\n\n\n\nThe execution\n\ncucumber::test()\n\n\nFeature: Sum\n  Scenario: Sum should work for 2 numbers\n    ✔ Given I have 1\n    ✔ Given I have 2\n    ✔ When I add them\n    ✔ Then I get 3\n  Scenario: Sum should work for 3 numbers\n    ✔ Given I have 1\n    ✔ Given I have 2\n    ✔ Given I have 3\n    ✔ When I add them\n    ✔ Then I get 6\n\n\n────────────────────────────────────────────────────────────────────────────────\nSummary\n  Total: 9 | Passed: 9 | Failed: 0\n────────────────────────────────────────────────────────────────────────────────"
-  },
-  {
     "objectID": "presentation.html#why-this-talk",
     "href": "presentation.html#why-this-talk",
     "title": "R library validation using ATDD",
@@ -32,7 +25,7 @@
     "href": "presentation.html#what-does-this-look-like",
     "title": "R library validation using ATDD",
     "section": "What does this look like?",
-    "text": "What does this look like?\n\nThere are lots of solutions / flavors\nFit / FitNesse (Ward Cunningham) - table-based\nConcordian - enhanced markdown-based\nRobot Framework - tab-delimited keyword based\nGiven-When-Then (Gherkin language)\n\nJBehave (Dan North, Liz Keogh)\nCucumber (Aslak Hellesøy) / SpecFlow (Gáspár Nagy)\n\nGauge (ThoughtWorks) - enhanced markdown-based\n\n\nThese are in date order\nMany of these work in multiple programming languages"
+    "text": "What does this look like?\n\nThere are lots of solutions / flavors\nFit / FitNesse (Ward Cunningham) - table-based\nConcordian - enhanced markdown-based\nRobot Framework - tab-delimited keyword based\nGiven-When-Then (Gherkin language)\n\nJBehave (Dan North, Liz Keogh)\nCucumber (Aslak Hellesøy)\nReqnroll, aka SpecFlow (Gáspár Nagy)\n\nGauge (ThoughtWorks) - enhanced markdown-based\nVarar (Aslak Hellesøy) - markdown-based\n\n\nThese are in date order\nMany of these work in multiple programming languages"
   },
   {
     "objectID": "presentation.html#how-does-this-work",
@@ -53,7 +46,7 @@
     "href": "presentation.html#what-about-for-r",
     "title": "R library validation using ATDD",
     "section": "What about for R?",
-    "text": "What about for R?\n\n{cucumber} package from Jakub Sobolewski\n\nLast major release (version 2.0.0) was Apr 4, 2025\nCurrent version is 2.1.1\n\nGherkin-based .feature files\nSteps are registered via given, when, then functions\nExecution converted to testthat code (reported this way)\nFeatures and steps are typically under tests/acceptance"
+    "text": "What about for R?\n\n{cucumber} package from Jakub Sobolewski\n\nLast major release (version 2.0.0) was Apr 4, 2025\nCurrent version is 2.2.0\n\nGherkin-based .feature files\nSteps are registered via given, when, then functions\nExecution converted to testthat code (reported this way)\nFeatures and steps are typically under tests/acceptance"
   },
   {
     "objectID": "presentation.html#opportunity",
@@ -74,6 +67,13 @@
     "href": "presentation.html#next-steps",
     "title": "R library validation using ATDD",
     "section": "Next Steps",
-    "text": "Next Steps\n\nDiscuss with R Validation Hub\nWork through various design decisions / options\nISC Proposal for Apr 2026\nGet in touch!\n\n brian.repko@learnthinkcode.com\n https://hachyderm.io/@brianrepko\n https://www.linkedin.com/in/brianrepko/"
+    "text": "Next Steps\n\nDiscuss with R Validation Hub\n\nValidation is more about risk / risk mgmt\nThis is more compliance via testing\n\nWork through various design decisions / options\nISC proposal at some point (not sure if quarto-based)\nGet in touch!\n\n brian.repko@learnthinkcode.com\n https://hachyderm.io/@brianrepko\n https://www.linkedin.com/in/brianrepko/"
+  },
+  {
+    "objectID": "cucumber.html",
+    "href": "cucumber.html",
+    "title": "cucumber",
+    "section": "",
+    "text": "Overview\nThis is a test of execution of cucumber in a quarto document\n\n\nSetup\n\nlibrary(cucumber)\n\n\n\nThe feature file\n# tests/acceptance/sum.feature\nFeature: Sum\n  Scenario: Sum should work for 2 numbers\n    Given I have 1\n    And I have 2\n    When I add them\n    Then I get 3\n\n  Scenario: Sum should work for 3 numbers\n    Given I have 1\n    And I have 2\n    But I have 3\n    When I add them\n    Then I get 6\n\n\n\nThe steps\n\ngiven(\"I have {int}\", function(int, context) {\n  context$numbers &lt;- c(context$numbers, int)\n})\n\nwhen(\"I add them\", function(context) {\n  context$result &lt;- sum(context$numbers)\n})\n\nthen(\"I get {int}\", function(int, context) {\n  expect_equal(context$result, int)\n})\n\n\n\nThe execution\n\ncucumber::test()\n\n\nFeature: Sum\n  Scenario: Sum should work for 2 numbers\n    ✔ Given I have 1\n    ✔ Given I have 2\n    ✔ When I add them\n    ✔ Then I get 3\n  Scenario: Sum should work for 3 numbers\n    ✔ Given I have 1\n    ✔ Given I have 2\n    ✔ Given I have 3\n    ✔ When I add them\n    ✔ Then I get 6\n\n\n────────────────────────────────────────────────────────────────────────────────\nSummary\n  Total: 9 | Passed: 9 | Failed: 0\n────────────────────────────────────────────────────────────────────────────────"
   }
 ]

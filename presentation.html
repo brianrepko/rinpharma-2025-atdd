@@ -102,7 +102,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-00ad5a49dff614330cd349bcec985ec3.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2cfe181490047da4ff50a390e969a40e.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -248,7 +248,7 @@ Brian Repko
 </ul></li>
 </ul>
 </section>
-<section id="what-does-this-look-like" class="slide level2">
+<section id="what-does-this-look-like" class="slide level2 smaller">
 <h2>What does this look like?</h2>
 <ul>
 <li>There are lots of solutions / flavors</li>
@@ -258,9 +258,11 @@ Brian Repko
 <li>Given-When-Then (<a href="https://cucumber.io/docs/gherkin/">Gherkin language</a>)
 <ul>
 <li><a href="https://jbehave.org">JBehave</a> (Dan North, Liz Keogh)</li>
-<li><a href="https://cucumber.io">Cucumber</a> (Aslak Hellesøy) / <a href="https://shiftsync.tricentis.com/p/shift-to-shiftsync">SpecFlow</a> (Gáspár Nagy)</li>
+<li><a href="https://cucumber.io">Cucumber</a> (Aslak Hellesøy)</li>
+<li><a href="https://reqnroll.net">Reqnroll</a>, aka SpecFlow (Gáspár Nagy)</li>
 </ul></li>
 <li><a href="https://gauge.org/index.html">Gauge</a> (ThoughtWorks) - enhanced markdown-based</li>
+<li><a href="https://varar.dev">Varar</a> (Aslak Hellesøy) - markdown-based</li>
 </ul>
 <aside class="notes">
 <p>These are in date order</p>
@@ -361,15 +363,15 @@ Feature: Sum
 <section id="what-about-for-r" class="slide level2">
 <h2>What about for R?</h2>
 <ul>
-<li><a href="https://jakubsobolewski.com/cucumber/index.html"><code>{cucumber}</code></a> package from Jakub Sobolewski
+<li><a href="https://jakubsob.github.io/cucumber/"><code>{cucumber}</code></a> package from Jakub Sobolewski
 <ul>
 <li>Last major release (version 2.0.0) was Apr 4, 2025</li>
-<li>Current version is 2.1.1</li>
+<li>Current version is 2.2.0</li>
 </ul></li>
 <li>Gherkin-based <code>.feature</code> files</li>
 <li>Steps are registered via <code>given</code>, <code>when</code>, <code>then</code> functions</li>
 <li>Execution converted to <code>testthat</code> code (reported this way)</li>
-<li>Features and steps are typically under <code>tests/acceptance</code> <img data-src="images/cucumberlogo.png" class="absolute" style="top: 20px; left: 900px; width: 150px; "></li>
+<li>Features and steps are typically under <code>tests/acceptance</code> <img data-src="images/cucumber-logo.png" class="absolute" style="top: 20px; left: 900px; width: 130px; "></li>
 </ul>
 </section>
 <section id="opportunity" class="slide level2 smaller">
@@ -419,9 +421,13 @@ Feature: Sum
 <section id="next-steps" class="slide level2">
 <h2>Next Steps</h2>
 <ul>
-<li>Discuss with R Validation Hub</li>
+<li>Discuss with R Validation Hub
+<ul>
+<li>Validation is more about risk / risk mgmt</li>
+<li>This is more compliance via testing</li>
+</ul></li>
 <li>Work through various design decisions / options</li>
-<li>ISC Proposal for Apr 2026</li>
+<li>ISC proposal at some point (not sure if quarto-based)</li>
 <li>Get in touch!
 <ul>
 <li><iconify-icon role="img" inline="" icon="fa7-solid:envelope" aria-label="Icon envelope from fa7-solid Iconify.design set." title="Icon envelope from fa7-solid Iconify.design set."></iconify-icon> <a href="mailto:brian.repko@learnthinkcode.com" class="email">brian.repko@learnthinkcode.com</a></li>
@@ -718,6 +724,24 @@ Feature: Sum
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
             var filterRegex = new RegExp("https:\/\/brianrepko\.github\.io\/rinpharma-2025-atdd\/");
+          const newWindowLabel = "(opens in a new tab)";
+          const newWindowNoteId = "quarto-ext-newwindow-label";
+          // Links reference one hidden label through aria-describedby, so the
+          // announcement never changes their accessible name.
+          var describeNewWindow = (link) => {
+            if (!window.document.getElementById(newWindowNoteId)) {
+              var newWindowNote = window.document.createElement("span");
+              newWindowNote.id = newWindowNoteId;
+              newWindowNote.hidden = true;
+              newWindowNote.textContent = newWindowLabel;
+              window.document.body.appendChild(newWindowNote);
+            }
+            var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+            if (!describedBy.includes(newWindowNoteId)) {
+              describedBy.push(newWindowNoteId);
+              link.setAttribute("aria-describedby", describedBy.join(" "));
+            }
+          }
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
@@ -732,7 +756,15 @@ Feature: Sum
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+                describeNewWindow(link);
               if (!link.classList.contains('no-external-icon')) {
+                // default icon
+                link.classList.add("external");
               }
             }
           }
