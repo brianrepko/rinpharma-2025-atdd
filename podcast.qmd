@@ -12,7 +12,27 @@ format: html
 * [Cucumber Quarto File](https://github.com/brianrepko/rinpharma-2025-atdd/blob/main/cucumber.qmd)
 * [Feature File](https://github.com/brianrepko/rinpharma-2025-atdd/blob/main/tests/acceptance/sum.feature)
 
+## Follow-up
+
+* [Brian's blog post](https://brianrepko.github.io/blog/posts/2025-11-06-quarto-gherkin/)
+* Validation is more about risk and risk management
+* ATDD would fall more under "qualification"
+* If quarto is a good "engine" to run these then
+  1. add `gherkin` as a block type with syntax highlighting
+  2. add a `gherkin-engine` option - with R - `{cucumber}` package, with python - cucumber package
+  3. define block options for `gherkin`
+  4. add reporting options (with rendering for html / pdf etc)
+  5. would `quarto render` require custom options - how does that work?
+  6. is this an extension or something more?
+
 ## Spec-Driven Development
+
+Since this R/Pharma presentation, LLM tooling for code generation has taken off and Spec-Driven Development was introduced as "better engineering than vibe coding".
+But that term already meant something - and also implied *executable specifications* (even better engineering).
+
+::: {.callout-note}
+Also model-driven development existed before that - with a formal model and code generation from the model.
+:::
 
 ### Before GenAI
 
@@ -26,11 +46,14 @@ format: html
 
 ### Lessons to be re-learned
 
-* Features are plain-text to be understood and modified by MANY roles on a project - not just coders
-* Feature development leads to a shared language about the system - very simplified - sometimes customized (t-10d, n+0Z2:00, maxint+1)
-* GenAI SDD frameworks tend to produce bloated specs
+* Same spec can run with different implementations to hit API vs web (fast-fail)
+* Specs are plain-text to be understood and modified by MANY roles on a project - not just coders
+* Spec development leads to a shared language about the system - very simplified - sometimes customized (t-10d, n+0Z2:00, maxint+1)
+  * GenAI SDD frameworks tend to produce bloated specs
+* ATDD requires configurable / observable systems (and/or mocking)
+  * Can include easy database setup (load from Excel - tab-per-table) or versioned data
 * Clinical trial programming is both a system for capturing events/information but also a pipeline
-* Pipelines are harder to test with ATDD/BDD
+  * Pipelines are harder to test with ATDD/BDD based on multiple shapes/quality of data
 * Difficult to describe the state of the system for clinical trials - synthetic data generation?
 
 ## SDD for Clinical Trial Programming
