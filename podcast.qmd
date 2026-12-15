@@ -29,7 +29,8 @@ format: html
 * Features are plain-text to be understood and modified by MANY roles on a project - not just coders
 * Feature development leads to a shared language about the system - very simplified - sometimes customized (t-10d, n+0Z2:00, maxint+1)
 * GenAI SDD frameworks tend to produce bloated specs
-* Is clinical trial programming is both a system for capturing events/information but also a pipeline
+* Clinical trial programming is both a system for capturing events/information but also a pipeline
+* Pipelines are harder to test with ATDD/BDD
 * Difficult to describe the state of the system for clinical trials - synthetic data generation?
 
 ## SDD for Clinical Trial Programming
