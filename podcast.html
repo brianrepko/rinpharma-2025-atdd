@@ -118,8 +118,39 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="https://github.com/brianrepko/rinpharma-2025-atdd/blob/main/tests/acceptance/sum.feature">Feature File</a></li>
 </ul>
 </section>
+<section id="follow-up" class="level2">
+<h2 class="anchored" data-anchor-id="follow-up">Follow-up</h2>
+<ul>
+<li><a href="https://brianrepko.github.io/blog/posts/2025-11-06-quarto-gherkin/">Brian’s blog post</a></li>
+<li>Validation is more about risk and risk management</li>
+<li>ATDD would fall more under “qualification”</li>
+<li>If quarto is a good “engine” to run these then
+<ol type="1">
+<li>add <code>gherkin</code> as a block type with syntax highlighting</li>
+<li>add a <code>gherkin-engine</code> option - with R - <code>{cucumber}</code> package, with python - cucumber package</li>
+<li>define block options for <code>gherkin</code></li>
+<li>add reporting options (with rendering for html / pdf etc)</li>
+<li>would <code>quarto render</code> require custom options - how does that work?</li>
+<li>is this an extension or something more?</li>
+</ol></li>
+</ul>
+</section>
 <section id="spec-driven-development" class="level2">
 <h2 class="anchored" data-anchor-id="spec-driven-development">Spec-Driven Development</h2>
+<p>Since this R/Pharma presentation, LLM tooling for code generation has taken off and Spec-Driven Development was introduced as “better engineering than vibe coding”. But that term already meant something - and also implied <em>executable specifications</em> (even better engineering).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Also model-driven development existed before that - with a formal model and code generation from the model.</p>
+</div>
+</div>
 <section id="before-genai" class="level3">
 <h3 class="anchored" data-anchor-id="before-genai">Before GenAI</h3>
 <ul>
@@ -137,11 +168,20 @@ ul.task-list li input[type="checkbox"] {
 <section id="lessons-to-be-re-learned" class="level3">
 <h3 class="anchored" data-anchor-id="lessons-to-be-re-learned">Lessons to be re-learned</h3>
 <ul>
-<li>Features are plain-text to be understood and modified by MANY roles on a project - not just coders</li>
-<li>Feature development leads to a shared language about the system - very simplified - sometimes customized (t-10d, n+0Z2:00, maxint+1)</li>
+<li>Same spec can run with different implementations to hit API vs web (fast-fail)</li>
+<li>Specs are plain-text to be understood and modified by MANY roles on a project - not just coders</li>
+<li>Spec development leads to a shared language about the system - very simplified - sometimes customized (t-10d, n+0Z2:00, maxint+1)
+<ul>
 <li>GenAI SDD frameworks tend to produce bloated specs</li>
-<li>Clinical trial programming is both a system for capturing events/information but also a pipeline</li>
-<li>Pipelines are harder to test with ATDD/BDD</li>
+</ul></li>
+<li>ATDD requires configurable / observable systems (and/or mocking)
+<ul>
+<li>Can include easy database setup (load from Excel - tab-per-table) or versioned data</li>
+</ul></li>
+<li>Clinical trial programming is both a system for capturing events/information but also a pipeline
+<ul>
+<li>Pipelines are harder to test with ATDD/BDD based on multiple shapes/quality of data</li>
+</ul></li>
 <li>Difficult to describe the state of the system for clinical trials - synthetic data generation?</li>
 </ul>
 </section>
